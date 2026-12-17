@@ -44,6 +44,14 @@ if (new Set(posts).size !== posts.length) {
   console.error('POSTS.json must not repeat a post address');
   process.exit(1);
 }
+// Every post must come from the one account that made the quotes.
+const handles = new Set(
+  (posts as string[]).map((post) => post.split('/')[3].toLowerCase()),
+);
+if (handles.size !== 1 || !handles.has('mulan2009')) {
+  console.error('POSTS.json must name posts from @mulan2009 only');
+  process.exit(1);
+}
 
 mkdirSync(outputDir, { recursive: true });
 copyFileSync(sourcePath, join(outputDir, 'POSTS.json'));
